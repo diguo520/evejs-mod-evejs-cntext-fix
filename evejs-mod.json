@@ -5,7 +5,7 @@
     "name": "波坤太叔"
   },
   "category": "界面",
-  "changelog": "更新至261108.1版本",
+  "changelog": "适配261130.2",
   "conflicts": [],
   "delisted": false,
   "description": "修复游戏内取中文字符在客户端显示为乱码，以及角色/舰船/建筑/物品的中文名被换成 Ship/Item/Structure <id> 的问题。但改为在内存中生效：不修改 server/ 和客户端任何文件。",
@@ -14,32 +14,34 @@
     {
       "mirror": "github",
       "priority": 1,
-      "url": "https://github.com/diguo520/evejs-mod-evejs-cntext-fix/releases/download/v1.0.10/evejs-cntext-fix-1.0.10.zip"
+      "url": "https://github.com/diguo520/evejs-mod-evejs-cntext-fix/releases/download/v1.0.12/evejs-cntext-fix-1.0.12.zip"
     }
   ],
   "evejsVersions": [
-    "261108.1"
+    "261108.1",
+    "261126.2",
+    "261130.2"
   ],
   "featured": false,
   "highlights": [
-    "角色，建筑，舰船起名可使用中文"
+    "角色、建筑、舰船、物品起名可使用中文",
+    "中文文本按 Unicode（PyWStringUTF8）发送，Python 2 客户端不再乱码"
   ],
   "history": [],
   "id": "evejs-cntext-fix",
-  "publishedAt": "2026-11-10",
+  "publishedAt": "2026-12-10",
   "readme": [
-    "角色，建筑，舰船起名可使用中文",
-    "插件分两层，都是把该打的代码插进内存里（不落盘）：",
-    "1. `server/src/network/tcp/utils/marshal.js` —— 码点大于 U+00FF 的字符串改发\n   `PyWStringUTF8`，Python 2 客户端不再按单字节解出乱码。\n2. `server/src/services/_shared/clientNameUtils.js` —— 非 ASCII 显示名保留原文，\n   不再被删成 `Ship <id>` / `Item <id>`。**0.12.9 服务端已自带此行为，本层自动跳过。**",
+    "插件分三层，都是把该打的代码插进内存里（不落盘）：",
+    "1. `server/src/network/tcp/utils/marshal.js` —— 码点大于 U+00FF 的字符串改发\n   `PyWStringUTF8`，Python 2 客户端不再按单字节解出乱码。\n   **261126.2 起服务端已自带此行为，本层自动跳过。**\n2. `server/src/services/_shared/clientNameUtils.js` —— 非 ASCII 显示名保留原文，\n   不再被删成 `Ship <id>` / `Item <id>`。\n   **261126.2 起服务端已自带此行为，本层自动跳过。**\n3. `server/src/services/character/characterNameRuntime.js` —— 261126.2 起角色名校验只允许\n   ASCII，中文名会被 `-5 (ILLEGAL_CHARACTER)` 拒绝。本层放行 CJK（中文/日文/韩文）与\n   常见间隔号（`·`），但**不放行 Cyrillic 等易混淆字母**，因此原版用于挡住\n   “Санкт-Петербург 冒充保留前缀”的检查仍然有效。",
     "回滚开关（重启服务端前设置）：",
-    "- `EVEJS_MARSHAL_UNICODE=0` 关闭编码层\n- `EVEJS_CN_NAMES=0` 关闭显示名层（仅 0.12.8 这类还需要它的服务端）"
+    "- `EVEJS_CN_NAMES=0` 关闭显示名层与角色名层（新服务端上显示名修复仍由服务端原生生效）\n- `EVEJS_MARSHAL_UNICODE=0` 关闭编码层（仅旧服务端需要）"
   ],
   "repo": "https://github.com/diguo520/evejs-mod-evejs-cntext-fix",
   "requiresRestart": true,
-  "sha256": "2fafe993fa2416f559d6bb993936cf788217b5412cb5d2ee8f458e37d3406960",
-  "sizeBytes": 20240,
+  "sha256": "9b7ff2a3df945c2c667ed5033befbc95ec5ad4a87ba739ccc81c9a412dcccc1b",
+  "sizeBytes": 23575,
   "tags": [
     "语言"
   ],
-  "version": "1.0.10"
+  "version": "1.0.12"
 }
